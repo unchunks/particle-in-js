@@ -1,5 +1,5 @@
-import { Shape, Circle, Triangle, Square, Star, Heart, Custom } from "./shape.js";
-import { Movement, Straight, Zigzag, Circular } from "./movement.js";
+import { Shape, Circle, Triangle, Square, Star, Heart, Custom as CustomShape } from "./shape.js";
+import { Movement, Straight, Zigzag, Circular, Custom as CustomMovement } from "./movement.js";
 
 // キャンバスのセットアップ
 const canvas = document.getElementById('canvas');
@@ -12,8 +12,8 @@ const particleArray = [];
 // パーティクルの最大数
 const MAX_PARTICLE_NUM = 500;
 // Shape と Movable の種類
-const shapeTypes = { Circle, Triangle, Square, Star, Heart, Custom };
-const movableTypes = { Straight, Zigzag, Circular };
+const shapeTypes = { Circle, Triangle, Square, Star, Heart, Custom: CustomShape };
+const movableTypes = { Straight, Zigzag, Circular, Custom: CustomMovement };
 // 選択中の種類
 let selectedShape = "Circle";
 let selectedMovable = "Straight";

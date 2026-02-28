@@ -1,3 +1,15 @@
+/**
+ * 体験講座の解答例（answer.js）
+ *
+ * 「こんな形や動きを作ってみましょう」という課題に対する解答例です。
+ * 講座では、以下のクラスを shape.js や movement.js の Custom クラスの
+ * 中身としてコピー＆ペーストして、実際に動かしてみましょう！
+ */
+
+// =======================
+// 形 (Shape) の解答例
+// =======================
+
 // 五角形
 class Pentagon extends Shape {
     constructor(sizeMin, sizeMax, damping) {
@@ -55,6 +67,64 @@ class Pentagram extends Shape {
         ctx.closePath();
         ctx.lineWidth = 2;
         ctx.stroke();
+    }
+}
+
+// =======================
+// 動き (Movement) の解答例
+// =======================
+
+// らせん状に広がる動き
+class Spiral extends Movement {
+    constructor(x, y, minSpeed, maxSpeed) {
+        super(x, y, minSpeed, maxSpeed);
+        this.time = 0;
+        this.baseX = x;
+        this.baseY = y;
+    }
+
+    update(canvasWidth, canvasHeight) {
+        this.time += 0.05;
+        // 時間とともに半径（this.time * 2）が大きくなりながら回転する
+        this.x = this.baseX + Math.cos(this.time * 2) * (this.time * 20);
+        this.y = this.baseY + Math.sin(this.time * 2) * (this.time * 20);
+
+        // 画面外に出たら元の位置に戻る
+        if (this.x < 0 || this.x > canvasWidth || this.y < 0 || this.y > canvasHeight) {
+            this.time = 0;
+            this.x = this.baseX;
+            this.y = this.baseY;
+        }
+    }
+}
+
+// 落下して弾む動き（重力とバウンド）
+class Bouncing extends Movement {
+    constructor(x, y, minSpeed, maxSpeed) {
+        super(x, y, minSpeed, maxSpeed);
+        // x方向はランダムな速度
+        this.velocityX = (Math.random() - 0.5) * 4;
+        // y方向の初期速度（上向き）
+        this.velocityY = -Math.random() * 5 - 2;
+        this.gravity = 0.2; // 重力
+    }
+
+    update(canvasWidth, canvasHeight) {
+        this.velocityY += this.gravity; // 重力で下向きに加速
+
+        this.x += this.velocityX;
+        this.y += this.velocityY;
+
+        // 画面の左右端で跳ね返る
+        if (this.x < 0 || this.x > canvasWidth) {
+            this.velocityX *= -1;
+        }
+
+        // 画面の下端で跳ね返る
+        if (this.y > canvasHeight) {
+            this.y = canvasHeight; // 下端にめり込まないようにする
+            this.velocityY *= -0.8; // 速度を反転し、少し減衰させる
+        }
     }
 }
 
