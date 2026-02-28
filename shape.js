@@ -150,60 +150,58 @@ class Custom extends Shape {
         super(sizeMin, sizeMax, damping);
     }
 
+    // 初心者向けの便利な関数群
+    drawCircle(ctx, x, y, radius, color) {
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fillStyle = color || this.color;
+        ctx.fill();
+        ctx.closePath();
+    }
+
+    drawRect(ctx, x, y, width, height, color) {
+        ctx.fillStyle = color || this.color;
+        // x, y を中心とするように補正
+        ctx.fillRect(x - width / 2, y - height / 2, width, height);
+    }
+
+    drawLine(ctx, startX, startY, endX, endY, color, width = 2) {
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineTo(endX, endY);
+        ctx.strokeStyle = color || this.color;
+        ctx.lineWidth = width;
+        ctx.stroke();
+        ctx.closePath();
+    }
+
     draw(ctx, x, y) {   // x と y は、図形の中心座標です
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~自由に書き換えてみてね~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-        // 変数の定義
-        let radian = this.size; // this.size は図形の外接円の半径です
+        let size = this.size; // this.size は図形の大きさです
 
-        // 必須　描画パスの指定開始
-        ctx.beginPath();
+        // ▼ 初心者向け：便利な関数を使って絵を描いてみよう！
+        // 円を描く (ctx, 中心x, 中心y, 半径, 色)
+        this.drawCircle(ctx, x, y, size, this.color);
 
+        // 四角を描く (ctx, 中心x, 中心y, 幅, 高さ, 色)
+        // this.drawRect(ctx, x, y, size, size, "white");
 
-        // 描き始めを設定
-        ctx.moveTo(
-            x,          // 移動先のX座標
-            y           // 移動先のY座標
-        );
-
-        // 線を描く
-        ctx.lineTo(
-            x,          // 移動先のX座標
-            y           // 移動先のY座標
-        );
-
-        // 弧を描く
-        ctx.arc(
-            x,          // 中心座標のX座標
-            y,          // 中心座標のY座標
-            radian,     // 半径
-            0,          // 描き始めの角度（ラジアン）
-            Math.PI / 2,    // 描き終わりの角度（ラジアン）
-            true        // trueだと反時計回り、falseだと時計回りに描き進める
-        );
-
-        // ベジェ曲線を描く
-        ctx.bezierCurveTo(
-            x, y,       // 制御点1の座標
-            x, y,       // 制御点2の座標
-            x, y,       // 終点の座標
-        );
+        // 線を描く (ctx, 始点x, 始点y, 終点x, 終点y, 色, 太さ)
+        // this.drawLine(ctx, x - size, y, x + size, y, "black", 3);
 
 
-        // 必須　描画パスの指定終了
-        ctx.closePath();
+        // ▼ 上級者向け：もっと複雑な図形を描きたい人は、以下の ctx メソッドを使ってみよう！
+        /*
+        ctx.beginPath();            // 描き始めの合図
+        ctx.moveTo(x, y - size);    // 筆を移動
+        ctx.lineTo(x + size, y);    // 線を引く
+        ctx.lineTo(x - size, y);
+        ctx.closePath();            // 描き終わりの合図
 
-        ctx.fillStyle = this.color;     // 塗りつぶす色（this.colorはランダムな色を設定しています）
-        // 以下のように色を指定することもできます
-        // ctx.fillStyle = "orange";
-        // ctx.fillStyle = "#FFA500";
-        // ctx.fillStyle = "rgb(255 165 0)";
-        // ctx.fillStyle = "rgb(255 165 0 / 100%)";    // 最後の100%は不透明度
-        // ctx.fillRect = "hsl(38, 100%, 50%)";
-        ctx.fill();                     // 塗りつぶしを実行
+        ctx.fillStyle = "yellow";   // 塗りつぶす色
+        ctx.fill();                 // 塗りつぶす
+        */
 
-        ctx.lineWidth = 1;              // 線の太さ
-        ctx.strokeStyle = 'white'       // 線の色
-        ctx.stroke();                   // 枠線の描画を実行
 //~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ここまで~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     }
 }
